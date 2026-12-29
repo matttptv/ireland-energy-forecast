@@ -1,0 +1,124 @@
+{
+  "demand_mw": {
+    "validation": {
+      "forecast": {
+        "mae": 99.3,
+        "rmse": 135.0,
+        "bias": 12.2,
+        "mae_pct_of_average": 2.5,
+        "hours": 8759
+      },
+      "week_ago": {
+        "mae": 161.6,
+        "rmse": 231.5,
+        "bias": -0.8,
+        "mae_pct_of_average": 4.0,
+        "hours": 8758
+      },
+      "typical": {
+        "mae": 160.2,
+        "rmse": 222.2,
+        "bias": -2.6,
+        "mae_pct_of_average": 4.0,
+        "hours": 8759
+      },
+      "share_inside_80_band": 0.8
+    },
+    "test": {
+      "forecast": {
+        "mae": 96.2,
+        "rmse": 132.9,
+        "bias": 1.1,
+        "mae_pct_of_average": 2.3,
+        "hours": 4344
+      },
+      "week_ago": {
+        "mae": 144.8,
+        "rmse": 209.5,
+        "bias": -15.8,
+        "mae_pct_of_average": 3.5,
+        "hours": 4344
+      },
+      "typical": {
+        "mae": 157.8,
+        "rmse": 221.4,
+        "bias": -67.8,
+        "mae_pct_of_average": 3.8,
+        "hours": 4344
+      },
+      "share_inside_80_band": 0.802
+    },
+    "band_80": [
+      -172.0,
+      143.6
+    ]
+  },
+  "wind_mw": {
+    "validation": {
+      "forecast": {
+        "mae": 303.9,
+        "rmse": 396.2,
+        "bias": 16.3,
+        "mae_pct_of_average": 22.2,
+        "hours": 8759
+      },
+      "week_ago": {
+        "mae": 987.8,
+        "rmse": 1224.9,
+        "bias": 2.2,
+        "mae_pct_of_average": 72.1,
+        "hours": 8758
+      },
+      "eirgrid": {
+        "mae": 313.1,
+        "rmse": 476.2,
+        "bias": 237.4,
+        "mae_pct_of_average": 22.9,
+        "hours": 8759
+      },
+      "eirgrid_adjusted": {
+        "mae": 309.1,
+        "rmse": 413.8,
+        "bias": 4.2,
+        "mae_pct_of_average": 22.6,
+        "hours": 8759
+      },
+      "share_inside_80_band": 0.8
+    },
+    "test": {
+      "forecast": {
+        "mae": 270.4,
+        "rmse": 353.5,
+        "bias": -28.9,
+        "mae_pct_of_average": 21.1,
+        "hours": 4344
+      },
+      "week_ago": {
+        "mae": 894.9,
+        "rmse": 1155.7,
+        "bias": -45.4,
+        "mae_pct_of_average": 69.9,
+        "hours": 4344
+      },
+      "eirgrid": {
+        "mae": 228.5,
+        "rmse": 352.2,
+        "bias": 160.8,
+        "mae_pct_of_average": 17.9,
+        "hours": 4344
+      },
+      "eirgrid_adjusted": {
+        "mae": 230.9,
+        "rmse": 317.0,
+        "bias": 1.2,
+        "mae_pct_of_average": 18.0,
+        "hours": 4344
+      },
+      "share_inside_80_band": 0.854
+    },
+    "band_80": [
+      -485.0,
+      490.5
+    ]
+  }
+}
