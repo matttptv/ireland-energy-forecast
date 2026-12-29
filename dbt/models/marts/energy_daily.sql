@@ -9,4 +9,5 @@ select
     count(*) filter (where demand_mw is null) as hours_without_demand,
     count(*) filter (where wind_mw is null) as hours_without_wind
 from {{ ref('energy_hourly') }}
+where hour_utc <= (select max(hour_utc) from {{ ref('energy_hourly') }} where demand_mw is not null)
 group by day_local

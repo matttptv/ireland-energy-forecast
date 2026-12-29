@@ -1,10 +1,10 @@
--- Every hour since the first measurement, including the ones without data.
+-- Every hour from the first measurement to the last weather forecast, which includes tomorrow.
 {% set fields = ['demand_mw', 'wind_mw', 'wind_eirgrid_forecast_mw', 'solar_mw', 'co2_g_per_kwh'] %}
 
 with hours as (
     select generate_series(
         date_trunc('hour', min(measured_at)),
-        date_trunc('hour', max(measured_at)),
+        greatest(date_trunc('hour', max(measured_at)), (select max(hour_utc) from {{ ref('stg_weather') }})),
         interval '1 hour'
     ) as hour_utc
     from {{ ref('stg_grid') }}

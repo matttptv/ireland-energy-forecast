@@ -1,6 +1,6 @@
 # Ireland energy forecast
 
-Work in progress. Every morning this project will forecast the electricity demand and wind power of the next day in Ireland, and compare the previous forecast with what happened.
+Work in progress. Every morning this project forecasts the electricity demand and wind power of the next day in Ireland, and compares older forecasts with what happened.
 
 ## Result so far
 
@@ -21,6 +21,7 @@ The model forecasts the 24 hours of the next day with what is known at 8:00. It 
 - Loads weather forecasts for five places in Ireland, as they were two days before each hour, so the model never sees information from the future.
 - Builds hourly and daily tables with dbt, with tests for missing hours and impossible values.
 - Forecasts demand and wind for the next day, with a backtest that never uses later information.
+- Runs every morning on GitHub Actions: loads, tests, forecasts and saves the result in `data/`. A published forecast is never changed.
 - Finds missing days and asks for them again. What is still missing is reported, never filled in.
 
 ## Run it
@@ -37,6 +38,7 @@ dbt build --project-dir dbt --profiles-dir dbt         # build and test the tabl
 python -m energy.quality                               # gaps and strange values
 python -m energy.export                                # save the hourly table to data/
 python -m energy.backtest                              # train and score month by month
+python -m energy.forecast                              # forecast tomorrow and score past forecasts
 pytest
 ```
 

@@ -1,7 +1,7 @@
 """Bring the database up to date. It is safe to run again: only missing or recent days are requested.
 
 Run:  python -m energy.load                       everything missing since January 2024
-      python -m energy.load --since 2026-12-01    a shorter period
+      python -m energy.load --days 45             only the last days, used by the daily run
 """
 
 import argparse
@@ -97,10 +97,8 @@ def summary(conn) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--since", type=date.fromisoformat, default=date(2024, 1, 1), help="first day, YYYY-MM-DD"
-    )
-    first = parser.parse_args().since
+    parser.add_argument("--days", type=int, help="only the last days (default: since January 2024)")
+    args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     try:
         conn = db.connect()
@@ -109,13 +107,15 @@ def main() -> None:
             f"Could not reach the database. Is Docker running? Try: docker compose up -d --wait\n\n{error}"
         )
     today = datetime.now(ZoneInfo("Europe/Dublin")).date()
+    first = today - args.days * DAY if args.days else date(2024, 1, 1)
     with conn:
         db.create_tables(conn)
         problems = load_grid(conn, first, today) + load_weather(conn, first, today)
         summary(conn)
-    if problems:
-        sys.exit("\nProblems:\n- " + "\n- ".join(problems))
-    print("\nNo gaps.")
+        empty = conn.execute("SELECT count(*) = 0 FROM raw_grid").fetchone()[0]
+    print("\nProblems:\n- " + "\n- ".join(problems) if problems else "\nNo gaps.")
+    if empty:
+        sys.exit("Nothing was loaded.")
 
 
 if __name__ == "__main__":

@@ -54,6 +54,7 @@ def incomplete_days(conn, first: date, last: date, fields: list[str]) -> list[da
 
 def log_run(conn, source: str, first: date, last: date, rows: int, problems: list[str]) -> None:
     conn.execute(
-        "INSERT INTO load_runs (source, first_day, last_day, rows_loaded, problems) VALUES (%s, %s, %s, %s, %s)",
+        """INSERT INTO load_runs (source, first_day, last_day, rows_loaded, problems)
+        VALUES (%s, %s, %s, %s, %s)""",
         (source, first, last, rows, "; ".join(problems) or None),
     )
