@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: energy_hourly
+    description: Demand, generation and the weather forecast for each hour. Base for the models.
+    columns:
+      - name: hour_utc
+        data_tests: [unique, not_null]
+      - name: day_local
+        data_tests: [not_null]
+  - name: energy_daily
+    description: Totals per day, used by the dashboard.
+    columns:
+      - name: day_local
+        data_tests: [unique, not_null]
