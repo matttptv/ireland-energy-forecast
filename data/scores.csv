@@ -1,1 +1,3 @@
 day,target,hours,mae,week_ago_mae,inside_band
+2026-12-30,demand_mw,24,136.752,224.562,0.625
+2026-12-30,wind_mw,24,211.115,718.219,1.0
